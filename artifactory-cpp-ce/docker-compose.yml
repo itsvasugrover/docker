@@ -1,0 +1,34 @@
+version: "3.8"
+
+services:
+  artifactory:
+    image: releases-docker.jfrog.io/jfrog/artifactory-cpp-ce:7.77.5
+    container_name: artifactory
+    ports:
+      - "8081:8081"
+      - "8082:8082"
+    environment:
+      - JF_SHARED_DATABASE_TYPE=derby
+      - JF_SHARED_DATABASE_ALLOWNONPOSTGRESQL=true
+      - JF_SHARED_NODE_ID=art-master
+      - JF_SHARED_NODE_IP=127.0.0.1
+    restart: always
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "curl",
+          "-f",
+          "http://localhost:8081/artifactory/api/system/ping",
+        ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    ulimits:
+      nproc: 65535
+      nofile:
+        soft: 32000
+        hard: 40000
+    volumes:
+      - ${JF_SHARED_VOLUME}:/var/opt/jfrog/artifactory

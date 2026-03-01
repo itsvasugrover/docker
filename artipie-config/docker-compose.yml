@@ -1,0 +1,12 @@
+version: '3.9'
+services:
+  artipie:
+    image: artipie/artipie:latest
+    container_name: artipie
+    ports:
+      - "8085:8080"
+      - "8086:8086"
+    volumes:
+      - ./artipie.yml:/etc/artipie/artipie.yml
+      - ./repo:/var/artipie/repo
+    restart: unless-stopped
